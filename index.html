@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8c8dc;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .card {
+      width: 700px;
+      max-width: 95%;
+      background: white;
+      border-radius: 25px;
+      padding: 50px 20px 60px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .emoji {
+      font-size: 90px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin: 20px 0 40px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    .yes-btn {
+      background: #ff2f78;
+      color: white;
+      border: none;
+      padding: 20px 60px;
+      font-size: 22px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.1);
+      background: #ff0066;
+    }
+
+    .no-btn {
+      position: absolute;
+      left: 35%;
+      top: 0;
+      background: #eeeeee;
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .shy-text {
+      margin-top: 20px;
+      font-size: 14px;
+      color: gray;
+    }
+
+    .success {
+      display: none;
+      margin-top: 30px;
+      font-size: 26px;
+      color: #ff2f78;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="emoji">🐼</div>
+
+    <h1>Anusha will you be my valentine?</h1>
+
+    <div class="buttons">
+      <button class="yes-btn" onclick="sayYes()">Yes</button>
+      <div class="no-btn" onmouseover="moveNo()">No</div>
+    </div>
+
+    <div class="shy-text">"No" seems a bit shy 😅</div>
+
+    <div class="success" id="successMessage">
+      Yayyy 🖤 You said YES!
+    </div>
+  </div>
+
+  <script>
+    function moveNo() {
+      const btn = document.querySelector('.no-btn');
+      const container = document.querySelector('.buttons');
+
+      const maxX = container.offsetWidth - btn.offsetWidth;
+      const maxY = container.offsetHeight - btn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      btn.style.left = randomX + "px";
+      btn.style.top = randomY + "px";
+    }
+
+    function sayYes() {
+      document.getElementById("successMessage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
